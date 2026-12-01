@@ -18,7 +18,7 @@ function App() {
         }
         setStatus('Planner API connected.');
       } catch {
-        setStatus('Planner API unavailable. Start the backend and reload this page.');
+        setStatus('Planner API unavailable. In a separate terminal, open code/backend and run `mvn spring-boot:run`. Leave it running, then reload this page.');
       } finally {
         clearTimeout(timeout);
       }
