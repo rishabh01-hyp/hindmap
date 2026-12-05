@@ -1,0 +1,43 @@
+@font-face {
+  font-family: Figtree;
+  src: url('./fonts/figtree-latin.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Barlow Condensed';
+  src: url('./fonts/barlow-condensed-700.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+  --text-xs: 0.75rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.2rem; --text-xl: 1.44rem; --text-2xl: 1.728rem; --text-3xl: 2.074rem;
+  --text-display-s: 3.6rem; --text-display: 6rem; --text-section: 1.25rem; --text-title: 1rem; --text-lead: 0.9375rem;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in: cubic-bezier(0.7, 0, 0.84, 0); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 440ms;
+  --color-error: #922b30; --color-success: #275c48; --color-warning: #805311; --color-info: #245b72;
+  --container: 1536px; --gutter: 40px; --gap-columns: 24px;
+  --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
+  --color-paper: #edf1ee; --color-paper-2: #fafcf9; --color-paper-3: #e6ede8;
+  --color-input: #f7faf7; --color-header: #f7faf7;
+  --color-ink: #172822; --color-ink-2: #2f443b; --color-muted: #52655d;
+  --color-rule: #becbc3; --color-rule-2: #d4dfd8; --color-rule-raised: #8a9d92;
+  --color-field-edge: #768b80; --color-field-hover: #567064;
+  --color-accent: #a8351b; --color-accent-soft: #fce4da; --color-accent-border: #bf562f;
+  --color-action: #ff6745; --color-action-hover: #ff815f; --color-accent-ink: #25130d; --color-focus: #a8351b;
+  --color-band: #132322; --color-band-ink: #f5f8f2; --color-band-muted: #dce5dc;
+  --color-band-button: #203635; --color-band-button-hover: #34504d;
+  --color-band-rule: #738e80; --color-hero-scrim: #0b1c19; --color-hero-shade: #101e1d;
+  --color-success-soft: #e2f0e5; --color-warning-soft: #f6ecd5; --color-danger-soft: #fae6e3;
+  --color-info-soft: #e0edf2;
+  --font-body: "Figtree", ui-sans-serif, system-ui, sans-serif; --font-display: var(--font-body);
+  --font-route-title: "Barlow Condensed", "Figtree", sans-serif;
+  --radius-card: 14px; --radius-part: 8px; --radius-pill: 999px; --rule-hair: 1px;
+  --tracking-display: -0.032em; --display-weight: 730;
+}

@@ -1,6 +1,6 @@
 # Hindmap
 
-Hindmap is a road trip planner starter. The React page checks whether the Java API is running. Route planning is not implemented yet, and no database is required.
+Hindmap is a road trip planner for a two-route Delhi–Leh demo. The Java planner builds itineraries around fuel reserve, breaks, and overnight stops. The React app displays the map, route comparison, and day-by-day plan. It saves the active trip, completed stops, and locked bookings in the current browser.
 
 ## Run locally
 
@@ -18,7 +18,19 @@ You need JDK 21 or newer, Maven, and a Node.js version supported by Vite 7.
    npm ci
    npm run dev
    ```
-3. Open or reload [the app](http://localhost:5173). It should say **Planner API connected**. Use `npm run dev` for local development; the Vite development server forwards API requests to the Java service.
+3. Open [the planner](http://localhost:5173). It starts with a sample trip. The Vite development server forwards planning requests to the Java service.
+
+## Try the demo
+
+- Compare **Via Manali** and **Via Srinagar**. A 220 km gap between compatible fuel stations can make Manali infeasible for a shorter-range vehicle. Enter a 210 km full tank and a 30 km reserve to try it.
+- Open the itinerary for an overnight day, view the hotel options, and switch price bands. Select **Preview stay** to assess the effect of a different location. Use the lock button beside an overnight stop to keep the booking on its day.
+- Choose **Change plan** to preview an alternate route or supported detour. For a trip in progress, enter the current position, remaining range, and driving times. You can also skip fuel or rest from its itinerary row. Apply the preview to update the active trip.
+
+The routes, distances, stop records, and hotel prices are illustrative. The terrain uses SRTM and GMTED2010 data distributed via Mapzen. The map credits [USGS](https://www.usgs.gov/) and [Natural Earth](https://www.naturalearthdata.com/).
+
+## Validate
+
+Run `mvn test` in `code/backend` and `npm run build` in `code/frontend`.
 
 ## Commit changes
 

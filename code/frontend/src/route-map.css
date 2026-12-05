@@ -1,0 +1,423 @@
+:root {
+  --map-surface: #111b22;
+  --map-panel: #142027ef;
+  --map-panel-hover: #2a3b41;
+  --map-pin-surface: #1a2a32;
+  --map-tooltip-surface: #1a2a31;
+  --map-attribution-surface: #111b22e8;
+  --map-panel-line: #42565c;
+  --map-tooltip-line: #597076;
+  --map-pin-line: #30444a;
+  --map-text: #e0e9e5;
+  --map-muted: #b3c6c5;
+  --map-disabled: #809493;
+  --map-link-line: #c4a49a;
+  --map-route: #ff8a61;
+  --map-alternate: #899d9f;
+  --map-route-ink: #251a13;
+  --map-paper: #e9f1ed;
+  --map-paper-ink: #233139;
+  --map-fuel: #f5c487;
+  --map-rest: #acdce9;
+  --map-hotel: #a3e1ba;
+  --map-shadow: #0a131ad0;
+}
+
+.road-map {
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  height: var(--route-map-height, clamp(430px, 44vw, 540px));
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--map-panel-line);
+  border-radius: 14px;
+  color: var(--map-text);
+  background: var(--map-surface);
+  touch-action: none;
+}
+
+.road-map__canvas,
+.road-map__route-lines {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.road-map__canvas { cursor: grab; }
+.road-map__route-lines { pointer-events: none; }
+
+.road-map[data-dragging] .road-map__canvas {
+  cursor: grabbing;
+}
+
+.road-map__canvas:focus-visible {
+  outline: 2px solid var(--map-route);
+  outline-offset: -3px;
+  border-radius: inherit;
+}
+
+.road-map__map-type,
+.road-map__legend {
+  position: absolute;
+  left: 15px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--map-panel-line);
+  color: var(--map-text);
+  background: var(--map-panel);
+}
+
+.road-map__map-type {
+  top: 15px;
+  min-height: 33px;
+  padding: 0 10px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1;
+  user-select: none;
+}
+
+.road-map__map-type svg {
+  color: var(--map-route);
+}
+
+.road-map__controls {
+  position: absolute;
+  z-index: 5;
+  top: 15px;
+  right: 15px;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+}
+
+.road-map__compass {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  margin-bottom: 2px;
+  color: var(--map-muted);
+}
+
+.road-map__compass span {
+  font-size: 11px;
+  font-weight: 750;
+  line-height: 1;
+}
+
+.road-map__compass svg {
+  fill: var(--map-muted);
+}
+
+.road-map__zoom,
+.road-map__fit {
+  overflow: hidden;
+  border: 1px solid var(--map-panel-line);
+  border-radius: 8px;
+  background: var(--map-panel);
+}
+
+.road-map__controls button {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  padding: 0;
+  color: var(--map-text);
+  cursor: pointer;
+  transition: color 150ms ease-out, background-color 150ms ease-out;
+}
+
+.road-map__zoom button {
+  border: 0;
+  background: transparent;
+}
+
+.road-map__zoom button + button {
+  border-top: 1px solid var(--map-panel-line);
+}
+
+.road-map__controls button:hover:enabled {
+  color: var(--map-route);
+  background: var(--map-panel-hover);
+}
+
+.road-map__controls button:focus-visible {
+  position: relative;
+  z-index: 1;
+  outline: 2px solid var(--map-route);
+  outline-offset: -3px;
+}
+
+.road-map__controls button:disabled {
+  color: var(--map-disabled);
+  cursor: default;
+}
+
+.road-map__marker {
+  position: absolute;
+  z-index: 2;
+  width: 0;
+  height: 0;
+}
+
+.road-map__marker:focus-within,
+.road-map__marker:hover {
+  z-index: 3;
+}
+
+.road-map__leader {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 1px;
+  background: var(--map-link-line);
+  transform-origin: 0 50%;
+  pointer-events: none;
+}
+
+.road-map__pin {
+  --pin-color: var(--map-route);
+  position: absolute;
+  display: grid;
+  box-sizing: border-box;
+  width: 27px;
+  height: 27px;
+  place-items: center;
+  padding: 0;
+  transform: translate(-50%, -50%);
+  border: 1px solid color-mix(in srgb, var(--pin-color) 54%, var(--map-pin-line));
+  border-radius: 50%;
+  color: var(--pin-color);
+  background: var(--map-pin-surface);
+  box-shadow: 0 2px 5px var(--map-shadow);
+}
+
+button.road-map__pin {
+  cursor: pointer;
+}
+
+.road-map__marker[data-day-pin] .road-map__pin {
+  animation: map-pin-arrival 240ms cubic-bezier(0.22, 1, 0.36, 1) var(--pin-delay) backwards;
+}
+
+@keyframes map-pin-arrival {
+  from {
+    opacity: 0.45;
+    transform: translate(-50%, -37%) scale(0.77);
+  }
+}
+
+.road-map[data-dragging] .road-map__pin {
+  animation: none;
+}
+
+.road-map__pin--start,
+.road-map__pin--destination {
+  width: 32px;
+  height: 32px;
+  border-color: var(--map-route);
+  color: var(--map-route-ink);
+  background: var(--map-route);
+  box-shadow: 0 3px 8px var(--map-shadow);
+}
+
+.road-map__pin--start svg circle {
+  fill: currentColor;
+}
+
+.road-map__pin--fuel {
+  --pin-color: var(--map-fuel);
+}
+
+.road-map__pin--rest {
+  --pin-color: var(--map-rest);
+}
+
+.road-map__pin--hotel {
+  --pin-color: var(--map-hotel);
+}
+
+.road-map__pin--focused,
+.road-map__pin:hover,
+.road-map__pin:focus-visible {
+  outline: 2px solid var(--pin-color);
+  outline-offset: 2px;
+}
+
+.road-map__endpoint-label {
+  position: absolute;
+  top: 50%;
+  left: calc(100% + 9px);
+  padding: 4px 8px;
+  transform: translateY(-50%);
+  border-radius: 5px;
+  color: var(--map-paper-ink);
+  background: var(--map-paper);
+  box-shadow: 0 2px 8px var(--map-shadow);
+  font-size: 12px;
+  font-weight: 750;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.road-map__endpoint-label--left {
+  right: calc(100% + 9px);
+  left: auto;
+}
+
+.road-map__tooltip {
+  position: absolute;
+  z-index: 4;
+  display: grid;
+  box-sizing: border-box;
+  gap: 4px;
+  padding: 8px 10px 9px;
+  border: 1px solid var(--map-tooltip-line);
+  border-radius: 7px;
+  background: var(--map-tooltip-surface);
+  box-shadow: 0 4px 11px var(--map-shadow);
+  line-height: 1.25;
+  pointer-events: none;
+  animation: map-tooltip-arrival 170ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes map-tooltip-arrival {
+  from { opacity: 0.45; scale: 0.97; }
+}
+
+.road-map__tooltip strong {
+  overflow-wrap: anywhere;
+  color: var(--map-text);
+  font-weight: 650;
+  font-size: 12px;
+}
+
+.road-map__tooltip span {
+  color: var(--map-muted);
+  font-size: 11px;
+}
+
+.road-map__tooltip p {
+  margin: 2px 0 0;
+  color: var(--map-text);
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+.road-map__legend {
+  bottom: 30px;
+  gap: 12px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  line-height: 1;
+  font-size: 12px;
+  user-select: none;
+}
+
+.road-map__legend span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.road-map__legend i {
+  width: 18px;
+  border-top: 2px solid var(--map-route);
+  border-radius: 1px;
+}
+
+.road-map__legend span + span i {
+  border-top: 2px dashed var(--map-alternate);
+}
+
+.road-map__scale {
+  position: absolute;
+  bottom: 14px;
+  left: 16px;
+  box-sizing: border-box;
+  height: 14px;
+  border: solid var(--map-muted);
+  border-width: 0 1px 1px;
+  color: var(--map-text);
+  text-align: center;
+  text-shadow: 0 1px 2px var(--map-surface);
+  white-space: nowrap;
+  line-height: 11px;
+  font-size: 11px;
+  user-select: none;
+}
+
+.road-map__credit {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  max-width: calc(100% - 92px);
+  padding: 4px 8px;
+  border-radius: 5px 0 0;
+  color: var(--map-muted);
+  background: var(--map-attribution-surface);
+  text-align: right;
+  font-size: 11px;
+  line-height: 1.25;
+}
+
+.road-map__credit a {
+  color: inherit;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.road-map__credit a:hover,
+.road-map__credit a:focus-visible {
+  color: var(--map-text);
+  text-decoration: underline;
+}
+
+@media (max-width: 650px) {
+  .road-map {
+    height: var(--route-map-height, 405px);
+    touch-action: pan-y;
+  }
+
+  .road-map__map-type,
+  .road-map__legend {
+    left: 10px;
+  }
+
+  .road-map__map-type,
+  .road-map__controls {
+    top: 10px;
+  }
+
+  .road-map__controls {
+    right: 10px;
+  }
+
+  .road-map__controls button {
+    width: 44px;
+    height: 44px;
+  }
+
+  .road-map__scale {
+    bottom: 10px;
+    left: 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .road-map__marker .road-map__pin,
+  .road-map__tooltip {
+    animation: none;
+  }
+
+  .road-map__controls button {
+    transition: none;
+  }
+}
